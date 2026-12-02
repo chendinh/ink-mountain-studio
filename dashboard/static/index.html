@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Mountain Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="seal">墨</span><div><b>Ink Mountain</b><small>Studio</small></div></div>
+  <nav id="nav">
+    <a data-view="overview" class="on">Tổng quan</a>
+    <a data-view="series">Series & Tập</a>
+    <a data-view="episode" id="nav-ep" hidden>Phòng dựng</a>
+    <a data-view="marketing">Marketing</a>
+    <a data-view="calendar">Lịch đăng</a>
+    <a data-view="channels">Kênh & Giọng đọc</a>
+    <a data-view="guide">Cẩm nang</a>
+  </nav>
+  <div class="side-foot" id="envbox"></div>
+</aside>
+
+<main id="main"></main>
+
+<section id="jobs" class="jobs collapsed">
+  <header onclick="toggleJobs()"><b>Tác vụ</b> <span id="jobcount"></span><span class="chev">▴</span></header>
+  <div class="jobs-body"><ul id="joblist"></ul><pre id="joblog"></pre></div>
+</section>
+
+<template id="tpl-overview">
+  <h1>Tổng quan</h1>
+  <div class="kpis" id="kpis"></div>
+  <div id="warnings"></div>
+  <h2>Kênh & tiến độ bật kiếm tiền (YPP)</h2>
+  <div class="grid2" id="channelcards"></div>
+  <h2>Bảng sản xuất</h2>
+  <div class="tablewrap"><table class="board" id="board"></table></div>
+</template>
+
+<template id="tpl-series">
+  <div class="row between"><h1>Series & Tập</h1><button class="primary" onclick="showNewSeries()">+ Series mới</button></div>
+  <div id="newseries" class="card" hidden>
+    <h3>Tạo series mới bằng Claude</h3>
+    <div class="grid2">
+      <label>Thể loại<select id="ns-genre"></select></label>
+      <label>Số arc<input id="ns-arcs" type="number" value="4" min="1" max="8"></label>
+    </div>
+    <label>Trope muốn kết hợp (chọn 2-4)</label><div id="ns-tropes" class="chips"></div>
+    <label>Ý tưởng / yêu cầu của bạn<textarea id="ns-brief" rows="3" placeholder="VD: Nhân vật chính là một đầu bếp tông môn, nấu linh thực để đột phá..."></textarea></label>
+    <label>Truyện bạn thích (chỉ để rút trope, KHÔNG sao chép)<input id="ns-insp" placeholder="VD: thể loại phế vật, hồi quy..."></label>
+    <button class="primary" onclick="createSeries()">Tạo series</button>
+  </div>
+  <div id="serieslist" class="grid3"></div>
+  <div id="seriesdetail"></div>
+</template>
+
+<template id="tpl-marketing">
+  <h1>Marketing</h1>
+  <div class="tabs" id="mk-tabs">
+    <a data-t="kw" class="on">Nghiên cứu từ khoá</a><a data-t="titles">Tiêu đề & Thumbnail</a>
+    <a data-t="ideas">Ý tưởng series</a><a data-t="comp">Đối thủ & Outlier</a><a data-t="rev">Doanh thu</a>
+  </div>
+  <div class="mk" data-t="kw">
+    <div class="card"><p class="muted">Gợi ý tìm kiếm thật từ YouTube (miễn phí). Từ khoá dài, cụ thể = cạnh tranh thấp, dễ lên đề xuất cho kênh mới.</p>
+      <div class="row"><input id="kw-q" placeholder="truyện tu tiên" style="flex:1"><select id="kw-lang"><option value="vi">VN</option><option value="en">EN</option></select>
+      <label class="inline"><input type="checkbox" id="kw-expand" checked> mở rộng a-z</label><button class="primary" onclick="kwSearch()">Tìm</button></div>
+      <div id="kw-seeds" class="chips"></div><div id="kw-out" class="kwout"></div></div>
+  </div>
+  <div class="mk" data-t="titles" hidden>
+    <div class="card"><div class="row"><input id="tt-topic" style="flex:1" placeholder="Chủ đề video: VD tạp dịch mài mực viết chữ bằng máu khiến thiên tài quỳ xuống">
+      <select id="tt-lang"><option value="vi">VN</option><option value="en">EN</option></select><button class="primary" onclick="genTitles()">Gợi ý</button></div>
+      <div id="tt-out"></div>
+      <h3>Xem trước thumbnail trên điện thoại</h3>
+      <p class="muted">70% lượt xem đến từ di động: thumbnail phải đọc được ở kích thước nhỏ này.</p>
+      <div class="row"><input id="tp-text" placeholder="Chữ trên thumbnail" value="QUỲ XUỐNG!"><input id="tp-title" style="flex:1" placeholder="Tiêu đề" value="Tạp Dịch Mài Mực Viết Một Chữ, Thiên Tài Trúc Cơ Quỳ Rạp"></div>
+      <div id="tp-prev" class="phone"></div></div>
+  </div>
+  <div class="mk" data-t="ideas" hidden>
+    <div class="card"><p class="muted">Claude đề xuất ý tưởng series gốc dựa trên thư viện trope + tín hiệu thị trường bạn dán vào (tiêu đề video đang hot, bình luận khán giả...).</p>
+      <textarea id="id-ctx" rows="3" placeholder="Dán tiêu đề các video outlier, xu hướng bạn thấy..."></textarea>
+      <button class="primary" onclick="genIdeas()">Đề xuất 6 ý tưởng</button><div id="id-out" class="grid2"></div></div>
+  </div>
+  <div class="mk" data-t="comp" hidden>
+    <div class="card"><p class="muted">Theo dõi video mới của đối thủ. <b>Outlier</b> = số view / trung vị của kênh đó. Outlier ≥ 3 là chủ đề khán giả đang khát → học góc tiếp cận, KHÔNG sao chép nội dung. Cần YOUTUBE_API_KEY.</p>
+      <div class="row"><select id="cp-ch"></select><input id="cp-add" placeholder="Channel ID đối thủ (UC...)" style="flex:1"><button onclick="addComp()">Thêm</button><button class="primary" onclick="loadComp()">Tải video</button></div>
+      <div id="cp-list" class="chips"></div><div id="cp-out"></div>
+      <h3>Tìm video nổi trong N ngày (tốn 100 quota)</h3>
+      <div class="row"><input id="so-q" style="flex:1" placeholder="manhwa recap cultivation"><select id="so-lang"><option value="vi">VN</option><option value="en">EN</option></select><input id="so-days" type="number" value="30" style="width:80px"><button class="primary" onclick="searchOut()">Tìm</button></div>
+      <div id="so-out"></div></div>
+  </div>
+  <div class="mk" data-t="rev" hidden>
+    <div class="card"><p class="muted">Ước tính thô. RPM = tiền bạn thực nhận / 1000 view (sau khi YouTube giữ 45%). Chỉnh RPM theo số liệu thật trong YouTube Studio khi có.</p>
+      <div class="grid2" id="rev-in"></div><div id="rev-out" class="kpis"></div></div>
+  </div>
+</template>
+
+<template id="tpl-calendar">
+  <div class="row between"><h1>Lịch đăng</h1><button class="primary" onclick="autoPlan()">Tự lập lịch 4 tuần</button></div>
+  <p class="muted">Đều đặn quan trọng hơn số lượng. Lịch tự động dựa trên khung giờ vàng của từng kênh (sửa ở tab Kênh).</p>
+  <div id="cal"></div>
+</template>
+
+<template id="tpl-channels">
+  <h1>Kênh & Giọng đọc</h1>
+  <div class="grid2" id="chforms"></div>
+</template>
+
+<template id="tpl-guide">
+  <h1>Cẩm nang vận hành</h1>
+  <div class="guide card" id="guide"></div>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

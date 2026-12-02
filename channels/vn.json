@@ -1,0 +1,16 @@
+{
+  "id": "vn",
+  "name": "Mặc Sơn Kể Truyện",
+  "language": "vi",
+  "market": "Việt Nam",
+  "youtube_channel_id": "",
+  "voice": {"provider": "edge", "edge_voice": "vi-VN-HoaiMyNeural", "rate": "+0%", "pitch": "+0Hz", "elevenlabs_voice_id": ""},
+  "burn_subtitles": true,
+  "grain": 2,
+  "music_volume": 0.18,
+  "rpm_usd": 0.35,
+  "posting": {"timezone": "Asia/Ho_Chi_Minh", "best_times": ["19:30", "21:00"], "days": ["T2", "T4", "T6", "CN"], "long_per_week": 3, "shorts_per_day": 1},
+  "competitors": [],
+  "keywords_seed": ["truyện tu tiên", "review truyện tu tiên", "tóm tắt truyện tranh", "truyện phế vật", "thuyết minh truyện"],
+  "description_footer": "🔔 Đăng ký kênh và bật chuông để không bỏ lỡ tập mới.\n📖 Truyện do Mặc Sơn sáng tác, hình minh hoạ có hỗ trợ AI.\n#truyentutien #reviewtruyen"
+}

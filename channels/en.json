@@ -1,0 +1,16 @@
+{
+  "id": "en",
+  "name": "Ink Mountain Tales",
+  "language": "en",
+  "market": "International (US/UK/PH/IN/CA)",
+  "youtube_channel_id": "",
+  "voice": {"provider": "edge", "edge_voice": "en-US-AvaMultilingualNeural", "rate": "+0%", "pitch": "+0Hz", "elevenlabs_voice_id": ""},
+  "burn_subtitles": true,
+  "grain": 2,
+  "music_volume": 0.16,
+  "rpm_usd": 2.5,
+  "posting": {"timezone": "America/New_York", "best_times": ["14:00", "17:00"], "days": ["Tue", "Thu", "Sat", "Sun"], "long_per_week": 3, "shorts_per_day": 1},
+  "competitors": [],
+  "keywords_seed": ["manhwa recap", "cultivation manhwa recap", "weakest to strongest", "regressor manhwa", "op mc manhwa"],
+  "description_footer": "🔔 Subscribe for a new chapter every week.\n📖 Original story by Ink Mountain Studio, illustrated with AI-assisted art."
+}

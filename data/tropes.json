@@ -1,0 +1,21 @@
+{
+  "genres": ["tu tiên", "huyền huyễn", "murim / võ lâm", "trùng sinh / hồi quy", "hệ thống", "tháp / dungeon / hunter", "đô thị tu tiên", "ma đạo"],
+  "tropes": [
+    {"id": "phe-vat", "vi": "Phế vật nghịch thiên", "en": "Trash to genius", "note": "Bị coi thường vì kinh mạch tắc/không có linh căn, rồi lộ ra thiên phú ẩn. Twist: điểm yếu chính là chìa khoá."},
+    {"id": "huy-hon", "vi": "Bị hủy hôn ước", "en": "Broken engagement", "note": "Mở màn bằng sỉ nhục công khai + lời thề 3 năm. Twist: nhân vật chính chủ động hủy trước."},
+    {"id": "trung-sinh", "vi": "Trùng sinh báo thù", "en": "Regression / revenge", "note": "Chết vì phản bội, quay về quá khứ với ký ức. Twist: kẻ thù cũng có ký ức."},
+    {"id": "lao-gia-gia", "vi": "Lão gia gia trong nhẫn/vật", "en": "Hidden master in an artefact", "note": "Linh hồn cường giả ẩn trong đồ vật. Twist: lão có mục đích riêng, không hoàn toàn đáng tin."},
+    {"id": "he-thong", "vi": "Hệ thống", "en": "System", "note": "Bảng thông báo, nhiệm vụ, phần thưởng. Twist: hệ thống có giá phải trả."},
+    {"id": "tong-mon", "vi": "Đấu đá tông môn", "en": "Sect politics", "note": "Ngoại môn → nội môn → chân truyền, đại hội tỷ thí, trưởng lão thiên vị."},
+    {"id": "an-mon", "vi": "Che giấu thực lực", "en": "Hiding true power", "note": "Giả yếu để câu cá lớn, khoảnh khắc lộ diện gây sốc."},
+    {"id": "vat-bi-coi-thuong", "vi": "Nghề bị coi thường hóa mạnh nhất", "en": "Useless class becomes OP", "note": "Luyện đan đồng, mài mực, nuôi thú... hóa thành sức mạnh độc nhất."},
+    {"id": "thap", "vi": "Leo tháp", "en": "Tower climbing", "note": "Mỗi tầng một thử thách, phần thưởng rõ ràng, nhịp tập đều."},
+    {"id": "be-quan", "vi": "Bế quan đột phá", "en": "Closed-door breakthrough", "note": "Dùng làm cầu nối timeskip và khoe tiến bộ."},
+    {"id": "ma-dao", "vi": "Ma đạo / phản anh hùng", "en": "Demonic path anti-hero", "note": "MC tàn nhẫn nhưng có nguyên tắc, chính đạo giả nhân nghĩa."},
+    {"id": "nu-chinh-manh", "vi": "Nữ chính mạnh hơn nam chính lúc đầu", "en": "Stronger heroine at the start", "note": "Quan hệ từ đối đầu → đồng minh → tình cảm."},
+    {"id": "mo-co", "vi": "Bí cảnh / di tích thượng cổ", "en": "Ancient ruins / secret realm", "note": "Nơi tranh đoạt cơ duyên, nhiều phe, phản bội."},
+    {"id": "linh-thu", "vi": "Khế ước linh thú", "en": "Beast companion", "note": "Thú cưng tưởng yếu lại là thần thú. Thêm yếu tố dễ thương cho thumbnail."},
+    {"id": "gia-toc", "vi": "Gia tộc sa sút", "en": "Fallen clan", "note": "MC gánh vác phục hưng gia tộc, có người thân để bảo vệ."}
+  ],
+  "beats_per_episode": ["Hook gây sốc 15 giây đầu", "Bối cảnh/áp lực", "Sỉ nhục hoặc nguy hiểm", "Cơ duyên/khám phá", "Vả mặt/chiến thắng nhỏ", "Hé lộ bí ẩn lớn hơn", "Cliffhanger"]
+}

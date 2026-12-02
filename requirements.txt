@@ -1,0 +1,10 @@
+anthropic>=2.16
+fastapi
+uvicorn[standard]
+edge-tts
+imageio-ffmpeg
+pillow
+python-dotenv
+requests
+pydantic>=2
+python-multipart

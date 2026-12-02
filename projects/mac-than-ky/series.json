@@ -1,0 +1,43 @@
+{
+  "slug": "mac-than-ky",
+  "title_vi": "Mặc Thần Ký: Kẻ Mài Mực Viết Lại Thiên Mệnh",
+  "title_en": "The Ink Servant Who Rewrote Fate",
+  "logline_vi": "Một tạp dịch mài mực bị phế kinh mạch phát hiện mực pha máu của mình có thể biến chữ viết thành hiện thực trong một hơi thở – và mỗi lần dùng, hắn quên đi một ký ức.",
+  "logline_en": "A crippled ink-grinding servant discovers that ink mixed with his blood makes any written word real for a single breath – but every use erases one of his memories.",
+  "genre": "tu tiên",
+  "tropes": ["phe-vat", "vat-bi-coi-thuong", "lao-gia-gia", "tong-mon", "an-mon"],
+  "originality_notes": "Sức mạnh không đến từ tu luyện linh khí mà từ chữ viết; cái giá là ký ức nên mỗi chiến thắng đều có mất mát thật. 'Lão gia gia' là linh hồn trong nghiên mực nhưng đang nói dối về thân phận. Nữ chính là người đặt hàng mực, ban đầu là khách hàng khó tính chứ không phải hôn thê.",
+  "world_vi": "Thiên Phù Tông là tông môn phù lục lớn nhất Đông Vực, nơi địa vị đo bằng số phù văn một người có thể vẽ. Tạp dịch ở Mặc Phường ngày đêm mài mực cho các đệ tử, không được phép cầm bút. Truyền thuyết kể rằng thời thượng cổ có 'Thiên Thư' – chữ viết ra có thể sửa đổi thiên mệnh – nhưng đã bị phong ấn sau một trận đại chiến.",
+  "power_system": [
+    {"name_vi": "Luyện Khí", "name_en": "Qi Refining", "description": "Cảm nhận và dẫn linh khí, vẽ được phù cấp thấp."},
+    {"name_vi": "Trúc Cơ", "name_en": "Foundation Establishment", "description": "Đan điền ổn định, phù lục có uy lực chiến đấu."},
+    {"name_vi": "Kết Đan", "name_en": "Core Formation", "description": "Ngưng tụ kim đan, có thể vẽ phù trên không trung."},
+    {"name_vi": "Nguyên Anh", "name_en": "Nascent Soul", "description": "Nguyên anh xuất khiếu, phù văn có linh trí."},
+    {"name_vi": "Hóa Thần", "name_en": "Spirit Severing", "description": "Chạm tới quy tắc thiên địa."},
+    {"name_vi": "Mặc Đạo (bí truyền)", "name_en": "Way of Ink (lost art)", "description": "Viết chữ bằng mực pha máu để thay đổi hiện thực trong một hơi thở; cái giá là ký ức."},
+    {"name_vi": "Thiên Thư", "name_en": "Heavenly Script", "description": "Cảnh giới truyền thuyết – viết lại thiên mệnh vĩnh viễn."}
+  ],
+  "characters": [
+    {"id": "mc", "name_vi": "Mặc Trần", "name_en": "Mo Chen", "role": "protagonist", "personality": "Ít nói, nhẫn nhịn, quan sát cực kỳ tinh tế, giữ một cuốn sổ ghi lại ký ức vì sợ quên.", "arc": "Từ kẻ cúi đầu cam chịu thành người dám viết lại số mệnh – nhưng phải chọn giữ ký ức hay giữ sức mạnh.", "visual_dna": "17-year-old slim young man, messy black hair loosely tied with a faded grey cloth strip, dark grey eyes, thin pale scar across the left eyebrow, ink-stained fingertips, patched charcoal-grey servant robe with a rope belt, a cracked black inkstone hanging from the belt"},
+    {"id": "lan", "name_vi": "Bạch Lan Âm", "name_en": "Bai Lanyin", "role": "heroine / talisman prodigy", "personality": "Lạnh lùng, cầu toàn, kiêu ngạo nhưng công bằng; ghét sự giả tạo.", "arc": "Từ khách hàng khó tính → đồng minh → người duy nhất biết bí mật của hắn.", "visual_dna": "18-year-old young woman, long silver-white hair in a high ponytail with a green jade hairpin, ice-blue eyes, calm cold expression, white and pale-blue sect robe with silver cloud embroidery, a long brush pen at her waist"},
+    {"id": "lie", "name_vi": "Hàn Liệt", "name_en": "Han Lie", "role": "rival", "personality": "Ngạo mạn, nóng nảy, quen ức hiếp kẻ dưới, sợ ông nội.", "arc": "Kẻ thù nhỏ ban đầu, dần lộ ra là quân cờ của chính ông nội mình.", "visual_dna": "19-year-old tall young man, swept-back crimson-red hair, sharp amber eyes, arrogant smirk, black and gold sect robe, flame-patterned leather bracers"},
+    {"id": "elder", "name_vi": "Hàn Thiên Cừu", "name_en": "Elder Han Tianqiu", "role": "main villain (arc 1)", "personality": "Đạo mạo bên ngoài, tham vọng tìm lại Thiên Thư bằng mọi giá.", "arc": "Lộ diện là kẻ đứng sau thảm họa phá hủy kinh mạch của Mặc Trần.", "visual_dna": "gaunt old man in his 70s, long grey beard, hawk-like nose, narrow cold eyes, deep purple elder robe with gold trim, string of black prayer beads in his hand"},
+    {"id": "stone", "name_vi": "Lão Nghiễn", "name_en": "Old Inkstone", "role": "spirit mentor (unreliable)", "personality": "Giọng hiền từ, hay đùa, biết quá nhiều về Thiên Thư – và đang giấu điều gì đó.", "arc": "Thầy dạy → nghi phạm → sự thật về thân phận gây chấn động cuối arc 2.", "visual_dna": "translucent ghostly old man formed of swirling black ink smoke, long flowing beard, glowing white eyes, faint gold characters drifting around him"}
+  ],
+  "locations": [
+    {"id": "ink_workshop", "name_vi": "Mặc Phường", "name_en": "the Ink Workshop", "visual": "cramped dim workshop full of stone ink grinders, hanging drying talisman papers, black ink stains on wooden floor, warm lantern light, steam"},
+    {"id": "sect_peak", "name_vi": "Thiên Phù Phong", "name_en": "Heavenly Talisman Peak", "visual": "majestic floating mountain peaks with white jade palaces, giant glowing talisman seals in the sky, sea of clouds at sunrise"},
+    {"id": "arena", "name_vi": "Phù Đấu Đài", "name_en": "the Talisman Arena", "visual": "huge circular white stone arena carved with golden runes, crowded spectator stands of disciples in robes"},
+    {"id": "forbidden_library", "name_vi": "Tàng Thư Các cấm địa", "name_en": "the Forbidden Library", "visual": "endless dark library with towering bookshelves, floating chained scrolls, faint blue spirit light"}
+  ],
+  "arcs": [
+    {"arc_no": 1, "title_vi": "Giọt Mực Đầu Tiên", "title_en": "The First Drop of Ink", "summary": "Mặc Trần thức tỉnh Mặc Đạo, bí mật giúp Bạch Lan Âm, vả mặt Hàn Liệt tại đại hội ngoại môn và phát hiện vụ phế kinh mạch năm xưa không phải tai nạn.", "episodes": 12},
+    {"arc_no": 2, "title_vi": "Tàng Thư Cấm Địa", "title_en": "The Forbidden Library", "summary": "Lẻn vào cấm địa tìm mảnh Thiên Thư, Lão Nghiễn lộ dấu hiệu nói dối, Mặc Trần mất ký ức về mẹ mình.", "episodes": 15},
+    {"arc_no": 3, "title_vi": "Đại Hội Vạn Phù", "title_en": "The Grand Talisman Tournament", "summary": "Đại hội liên tông, đối đầu thiên tài các tông khác, Hàn Thiên Cừu ra tay.", "episodes": 20},
+    {"arc_no": 4, "title_vi": "Thiên Thư Khai Quyển", "title_en": "The Heavenly Script Opens", "summary": "Sự thật về Lão Nghiễn và trận chiến viết lại thiên mệnh của cả tông môn.", "episodes": 20}
+  ],
+  "art_style": "Korean manhwa webtoon illustration, clean sharp lineart, cel shading, dramatic rim lighting, rich saturated colours with ink-black accents, cinematic composition, highly detailed, xianxia fantasy",
+  "negative_prompt": "text, letters, watermark, signature, speech bubble, extra fingers, deformed hands, blurry, lowres, duplicate faces, photorealistic, 3d render",
+  "hook_vi": "Đêm đó, chữ hắn viết bằng máu đã khiến một Trúc Cơ cường giả quỳ xuống – và hắn quên mất tên của mẹ mình.",
+  "hook_en": "That night, a word written in his blood forced a Foundation Establishment expert to his knees – and he forgot his own mother's name."
+}

@@ -1,0 +1,14 @@
+.venv/
+.env
+logs/
+projects/*/episodes/*/work/
+__pycache__/
+*.pyc
+.DS_Store
+
+# generated media (regenerable from scripts; too large for git)
+projects/*/characters/
+projects/*/episodes/*/images/
+projects/*/episodes/*/audio/
+projects/*/episodes/*/output/
+assets/music/
