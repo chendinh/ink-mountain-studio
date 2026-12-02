@@ -10,7 +10,7 @@ from pathlib import Path
 import requests
 
 from . import store
-from .config import TTS_PROVIDER, channel_for_lang
+from .config import channel_for_lang, setting
 from .ffmpeg import FFMPEG
 
 
@@ -32,7 +32,7 @@ def _elevenlabs(text: str, voice_id: str, out: Path) -> None:
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
-        json={"text": text, "model_id": os.getenv("ELEVENLABS_MODEL", "eleven_multilingual_v2"),
+        json={"text": text, "model_id": setting("ELEVENLABS_MODEL"),
               "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.35}},
         timeout=120,
     )
@@ -45,7 +45,7 @@ def synth(text: str, lang: str, out_wav: Path) -> float:
     v = ch["voice"]
     mp3 = out_wav.with_suffix(".mp3")
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    provider = v.get("provider", TTS_PROVIDER)
+    provider = v.get("provider", setting("TTS_PROVIDER"))
     if provider == "elevenlabs" and v.get("elevenlabs_voice_id") and os.getenv("ELEVENLABS_API_KEY"):
         _elevenlabs(text, v["elevenlabs_voice_id"], mp3)
     else:

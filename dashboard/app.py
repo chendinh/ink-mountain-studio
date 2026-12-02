@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from studio import images, jobs, pipeline, publish, render, store, story, thumbnail, tts, youtube
+from studio import images, jobs, keys, pipeline, publish, render, store, story, thumbnail, tts, youtube
 from studio.config import DATA, LANGS, PROJECTS, ROOT, env_status, load_channels, save_channel
 from studio.llm import generate
 from studio.schemas import Scene
@@ -181,6 +181,26 @@ def get_job(jid: str):
     if jid not in jobs.JOBS:
         raise HTTPException(404)
     return jobs.JOBS[jid]
+
+
+# ------------------------------------------------------------------ settings
+@app.get("/api/settings")
+def get_settings():
+    return keys.status()
+
+
+@app.put("/api/settings")
+def put_settings(updates: dict = Body(...)):
+    try:
+        keys.save(updates)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return keys.status()
+
+
+@app.post("/api/settings/test/{name}")
+def test_setting(name: str):
+    return keys.test(name)
 
 
 # ------------------------------------------------------------------ channels

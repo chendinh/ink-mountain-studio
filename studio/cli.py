@@ -16,6 +16,7 @@ import argparse
 import json
 
 from . import images, pipeline, publish, render, store, story, thumbnail, tts
+from .awake import keep_awake
 
 
 def _range(s: str | None):
@@ -38,7 +39,11 @@ def main():
         p = sub.add_parser(name); p.add_argument("slug"); p.add_argument("ep", type=int); p.add_argument("lang", choices=["vi", "en"])
         p.add_argument("--scenes", default=None); p.add_argument("--vertical", action="store_true"); p.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    with keep_awake():
+        run(a)
 
+
+def run(a):
     if a.cmd == "series":
         print(story.create_series(a.brief, a.genre, [t for t in a.tropes.split(",") if t], a.inspirations, a.arcs))
     elif a.cmd == "episode":

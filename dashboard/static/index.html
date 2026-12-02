@@ -12,13 +12,14 @@
   <nav id="nav">
     <a data-view="overview" class="on">Tổng quan</a>
     <a data-view="series">Series & Tập</a>
-    <a data-view="episode" id="nav-ep" hidden>Phòng dựng</a>
+    <a data-view="episode" id="nav-ep">Phòng dựng</a>
     <a data-view="marketing">Marketing</a>
     <a data-view="calendar">Lịch đăng</a>
     <a data-view="channels">Kênh & Giọng đọc</a>
+    <a data-view="settings">Cài đặt & API key <span id="keybadge"></span></a>
     <a data-view="guide">Cẩm nang</a>
   </nav>
-  <div class="side-foot" id="envbox"></div>
+  <a class="side-foot" id="envbox" data-view="settings" title="Mở Cài đặt & API key"></a>
 </aside>
 
 <main id="main"></main>
@@ -104,6 +105,17 @@
 <template id="tpl-channels">
   <h1>Kênh & Giọng đọc</h1>
   <div class="grid2" id="chforms"></div>
+</template>
+
+<template id="tpl-settings">
+  <h1>Cài đặt & API key</h1>
+  <div class="card" id="readiness"></div>
+  <h2>Dịch vụ</h2>
+  <div class="grid2" id="keycards"></div>
+  <h2>Lựa chọn</h2>
+  <div class="card" id="choices"></div>
+  <p class="muted small">🔒 Key chỉ lưu trong file <code>.env</code> trên máy này (chỉ tài khoản của bạn đọc được) và chỉ gửi tới chính dịch vụ đó.
+    App chỉ hiện 4 ký tự cuối. Nên đặt hạn mức chi tiêu trên trang của từng nhà cung cấp để phòng khi lộ key.</p>
 </template>
 
 <template id="tpl-guide">

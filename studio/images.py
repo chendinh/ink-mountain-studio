@@ -18,7 +18,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 from . import store
-from .config import GEMINI_IMAGE_MODEL, IMAGE_PROVIDER, OPENAI_IMAGE_MODEL
+from .config import setting
 from .schemas import Scene, SeriesBible
 
 SHOT_HINT = {
@@ -64,7 +64,7 @@ def _gemini(prompt: str, refs: list[Path], aspect: str) -> bytes:
     if refs:
         parts[0]["text"] = ("Keep the characters' faces, hair, outfits and colours EXACTLY as in the reference "
                             "images.\n" + prompt)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_IMAGE_MODEL}:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{setting('GEMINI_IMAGE_MODEL')}:generateContent"
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": aspect}}}
     r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
@@ -83,12 +83,12 @@ def _openai(prompt: str, refs: list[Path], aspect: str) -> bytes:
     headers = {"Authorization": f"Bearer {key}"}
     if refs:
         files = [("image[]", (r.name, r.read_bytes(), "image/png")) for r in refs]
-        data = {"model": OPENAI_IMAGE_MODEL, "prompt": prompt, "size": size, "quality": "medium"}
+        data = {"model": setting("OPENAI_IMAGE_MODEL"), "prompt": prompt, "size": size, "quality": "medium"}
         r = requests.post("https://api.openai.com/v1/images/edits", headers=headers, data=data, files=files,
                           timeout=300)
     else:
         r = requests.post("https://api.openai.com/v1/images/generations", headers=headers, timeout=300,
-                          json={"model": OPENAI_IMAGE_MODEL, "prompt": prompt, "size": size, "quality": "medium"})
+                          json={"model": setting("OPENAI_IMAGE_MODEL"), "prompt": prompt, "size": size, "quality": "medium"})
     r.raise_for_status()
     return base64.b64decode(r.json()["data"][0]["b64_json"])
 
@@ -123,7 +123,7 @@ PROVIDERS = {"gemini": _gemini, "openai": _openai, "placeholder": _placeholder}
 
 
 def _render(prompt: str, refs: list[Path], out: Path, aspect: str = "16:9", provider: str | None = None) -> None:
-    fn = PROVIDERS[provider or IMAGE_PROVIDER]
+    fn = PROVIDERS[provider or setting("IMAGE_PROVIDER")]
     raw = fn(prompt, refs, aspect)
     out.parent.mkdir(parents=True, exist_ok=True)
     Image.open(io.BytesIO(raw)).convert("RGB").save(out, "PNG")
@@ -152,12 +152,12 @@ def make_scene_images(slug: str, ep: int, only: list[int] | None = None, force: 
                       workers: int = 4, log=print) -> None:
     bible = store.load_bible(slug)
     script = store.load_script(slug, ep)
-    if IMAGE_PROVIDER != "placeholder":
+    if setting("IMAGE_PROVIDER") != "placeholder":
         make_character_refs(slug, log=log)
     store.set_step(slug, ep, "images", "running")
     todo = [s for s in script.scenes if (only is None or s.no in only)
             and (force or not scene_image_path(slug, ep, s.no).exists())]
-    log(f"[image] {len(todo)} scenes to render with provider={IMAGE_PROVIDER}")
+    log(f"[image] {len(todo)} scenes to render with provider={setting('IMAGE_PROVIDER')}")
 
     def job(s: Scene):
         refs = [char_ref_path(slug, c) for c in s.characters[:3] if char_ref_path(slug, c).exists()]

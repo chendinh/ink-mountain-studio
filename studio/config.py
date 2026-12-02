@@ -16,22 +16,58 @@ DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 PROJECTS.mkdir(exist_ok=True)
 
-CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
-IMAGE_PROVIDER = os.getenv("IMAGE_PROVIDER", "placeholder")  # gemini | openai | placeholder
-GEMINI_IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
-OPENAI_IMAGE_MODEL = os.getenv("OPENAI_IMAGE_MODEL", "gpt-image-1.5")
-TTS_PROVIDER = os.getenv("TTS_PROVIDER", "edge")  # edge | elevenlabs
-
+ENV_FILE = ROOT / ".env"
 LANGS = ("vi", "en")
+
+# Non-secret settings and their defaults. Read through setting() at call time, so a change saved from the
+# app's Settings page applies immediately without restarting.
+DEFAULTS = {
+    "CLAUDE_MODEL": "claude-opus-5-5",
+    "IMAGE_PROVIDER": "placeholder",      # gemini | openai | placeholder
+    "GEMINI_IMAGE_MODEL": "gemini-2.5-flash-image",
+    "OPENAI_IMAGE_MODEL": "gpt-image-1.5",
+    "TTS_PROVIDER": "edge",               # edge | elevenlabs
+    "ELEVENLABS_MODEL": "eleven_multilingual_v2",
+}
+SECRET_KEYS = ["ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY", "YOUTUBE_API_KEY"]
+
+
+def setting(name: str) -> str:
+    return os.getenv(name) or DEFAULTS.get(name, "")
+
+
+def save_env(updates: dict[str, str | None]) -> None:
+    """Write settings into .env (keeping comments/other lines) and apply them to this process.
+    A value of None or "" removes the key."""
+    lines = ENV_FILE.read_text("utf-8").splitlines() if ENV_FILE.exists() else []
+    done = set()
+    out = []
+    for line in lines:
+        name = line.split("=", 1)[0].strip() if "=" in line and not line.lstrip().startswith("#") else None
+        if name in updates:
+            done.add(name)
+            val = updates[name]
+            out.append(f"{name}={val}" if val else f"{name}=")
+        else:
+            out.append(line)
+    for name, val in updates.items():
+        if name not in done:
+            out.append(f"{name}={val or ''}")
+    ENV_FILE.write_text("\n".join(out) + "\n", "utf-8")
+    ENV_FILE.chmod(0o600)  # readable by this user only
+    for name, val in updates.items():
+        if val:
+            os.environ[name] = val
+        else:
+            os.environ.pop(name, None)
 
 
 def env_status() -> dict:
-    keys = ["ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY", "YOUTUBE_API_KEY"]
     return {
-        "keys": {k: bool(os.getenv(k)) for k in keys},
-        "claude_model": CLAUDE_MODEL,
-        "image_provider": IMAGE_PROVIDER,
-        "tts_provider": TTS_PROVIDER,
+        "keys": {k: bool(os.getenv(k)) for k in SECRET_KEYS},
+        "claude_model": setting("CLAUDE_MODEL"),
+        "image_provider": setting("IMAGE_PROVIDER"),
+        "tts_provider": setting("TTS_PROVIDER"),
     }
 
 

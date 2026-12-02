@@ -8,7 +8,7 @@ import anthropic
 from anthropic import transform_schema
 from pydantic import BaseModel
 
-from .config import CLAUDE_MODEL
+from .config import setting
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -22,16 +22,22 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
+def reset_client() -> None:
+    """Forget the cached client so a key changed in Settings takes effect."""
+    global _client
+    _client = None
+
+
 class LLMError(RuntimeError):
     pass
 
 
 def generate(model_cls: Type[T], system: str, user: str, effort: str = "high", log=print) -> T:
     """Ask Claude for an object matching `model_cls`. Streams to avoid timeouts on long scripts."""
-    log(f"[claude] {CLAUDE_MODEL} effort={effort} → {model_cls.__name__}")
+    log(f"[claude] {setting('CLAUDE_MODEL')} effort={effort} → {model_cls.__name__}")
     try:
         with client().beta.messages.stream(
-            model=CLAUDE_MODEL,
+            model=setting("CLAUDE_MODEL"),
             max_tokens=64000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",

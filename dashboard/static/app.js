@@ -22,10 +22,10 @@ function show(view) {
   $("#main").innerHTML = "";
   if (tpl) $("#main").append(tpl.content.cloneNode(true));
   ({ overview: renderOverview, series: renderSeries, episode: renderEpisode, marketing: renderMarketing,
-     calendar: renderCalendar, channels: renderChannels, guide: renderGuide })[view]?.();
+     calendar: renderCalendar, channels: renderChannels, settings: renderSettings, guide: renderGuide })[view]?.();
   location.hash = view;
 }
-$$("#nav a").forEach(a => a.onclick = () => show(a.dataset.view));
+$$("[data-view]").forEach(a => a.onclick = () => show(a.dataset.view));
 
 // --------------------------------------------------------------------- jobs
 let watching = null;
@@ -61,6 +61,8 @@ setInterval(pollJobs, 2000);
 async function loadOverview() { STATE.overview = await api("/api/overview"); renderEnv(); return STATE.overview; }
 function renderEnv() {
   const e = STATE.overview.env;
+  const missing = ["GEMINI_API_KEY", "ANTHROPIC_API_KEY"].filter(k => !e.keys[k]).length;
+  $("#keybadge").innerHTML = missing ? `<span class="badge hot">${missing}</span>` : "";
   $("#envbox").innerHTML = Object.entries(e.keys).map(([k, v]) =>
     `<div class="k"><span>${k.replace("_API_KEY", "")}</span><span>${v ? "✅" : "—"}</span></div>`).join("") +
     `<div class="k"><span>Ảnh</span><span>${e.image_provider}</span></div><div class="k"><span>Model</span><span>${e.claude_model}</span></div>`;
@@ -149,11 +151,26 @@ function newEpisode(slug, ep, full) {
 }
 
 // ------------------------------------------------------------------ episode
-function openEpisode(slug, ep) { STATE.slug = slug; STATE.ep = ep; $("#nav-ep").hidden = false; show("episode"); }
+function openEpisode(slug, ep) {
+  STATE.slug = slug; STATE.ep = ep;
+  localStorage.setItem("lastEpisode", JSON.stringify({ slug, ep }));
+  show("episode");
+}
+async function pickEpisode() {
+  // no episode chosen yet → last one opened, else the newest episode in the studio
+  try { const last = JSON.parse(localStorage.getItem("lastEpisode") || "null"); if (last) return last; } catch {}
+  const o = STATE.overview || await loadOverview();
+  const e = o.episodes.at(-1);
+  return e ? { slug: e.slug, ep: e.ep } : null;
+}
 async function refreshEpisodeSoft() { if (location.hash === "#episode") renderEpisode(true); }
 async function renderEpisode(soft) {
+  if (!STATE.slug || !STATE.ep) {
+    const p = await pickEpisode();
+    if (!p) { toast("Chưa có tập nào. Hãy tạo series và viết tập đầu tiên."); return show("series"); }
+    STATE.slug = p.slug; STATE.ep = p.ep;
+  }
   const { slug, ep } = STATE;
-  if (!slug) return show("series");
   const scroll = window.scrollY;
   const d = STATE.epData = await api(`/api/series/${slug}/ep/${ep}`);
   const st = d.status, L = STATE.lang;
@@ -382,6 +399,70 @@ async function previewVoice(id, lang) {
     $(".vp-audio", el).src = URL.createObjectURL(await r.blob()); $(".vp-audio", el).play(); } catch (e) { toast(e.message); }
 }
 
+// ----------------------------------------------------------------- settings
+const LEVEL = { required: ["BẮT BUỘC", "hot"], recommended: ["KHUYẾN NGHỊ", ""], optional: ["TUỲ CHỌN", ""] };
+async function renderSettings() {
+  const s = await api("/api/settings");
+  const req = s.services.filter(x => x.level === "required"), rec = s.services.filter(x => x.level === "recommended");
+  const can = [
+    ["Dựng video, phụ đề, nhạc", true], ["Giọng đọc", true], ["Gợi ý từ khoá YouTube", true],
+    ["Ảnh thật (Gemini hoặc OpenAI)", s.services.some(x => (x.key === "GEMINI_API_KEY" || x.key === "OPENAI_API_KEY") && x.has) && s.settings.IMAGE_PROVIDER !== "placeholder"],
+    ["Viết truyện, SEO trong app", s.services.find(x => x.key === "ANTHROPIC_API_KEY").has],
+    ["Theo dõi kênh & đối thủ", s.services.find(x => x.key === "YOUTUBE_API_KEY").has],
+  ];
+  $("#readiness").innerHTML = `<div class="row between"><div><span class="muted small">Mức sẵn sàng</span>
+    <div style="font-size:24px;font-weight:700">${req.filter(x => x.has).length} / ${req.length} bắt buộc · ${rec.filter(x => x.has).length} / ${rec.length} khuyến nghị</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 20px">${can.map(([t, ok]) => `<span style="color:${ok ? "var(--green)" : "#f0a593"}">${ok ? "✓" : "✗"} ${esc(t)}</span>`).join("")}</div></div>
+    ${s.settings.IMAGE_PROVIDER === "placeholder" ? `<div class="warn" style="margin-top:12px">Đang dùng <b>ảnh mẫu</b>. Sau khi có key Gemini, chọn "gemini" ở mục Lựa chọn bên dưới.</div>` : ""}`;
+  $("#keycards").innerHTML = s.services.map(x => `<div class="card" data-key="${x.key}">
+    <div class="row between"><b style="font-size:16px">${esc(x.name)}</b>
+      <span class="badge ${x.has ? "" : LEVEL[x.level][1]}" style="${x.has ? "background:var(--green);color:#0f1f15;border-color:var(--green)" : ""}">${x.has ? "ĐÃ CÓ " + esc(x.masked) : LEVEL[x.level][0] + " · CHƯA CÓ"}</span></div>
+    <p class="small" style="color:#c9cdd4;margin:8px 0">${esc(x.purpose)}</p>
+    ${x.model ? `<div class="small muted">Model: <code>${esc(x.model)}</code></div>` : ""}
+    <label>${x.has ? "Thay key mới" : "Dán API key"}<input type="password" class="k-in" autocomplete="off" placeholder="${x.has ? "để trống nếu giữ key cũ" : "dán key vào đây"}"></label>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" onclick="saveKey('${x.key}')">Lưu</button>
+      <button onclick="testKey('${x.key}')" ${x.has ? "" : "disabled"}>Kiểm tra (miễn phí)</button>
+      ${x.has ? `<button onclick="removeKey('${x.key}')">Xoá</button>` : ""}
+      <a href="${x.url}" target="_blank" class="small">Lấy key ở đâu?</a></div>
+    <div class="k-out small" style="margin-top:8px"></div></div>`).join("");
+  const opt = (name, label, values) => `<label>${label}<select data-set="${name}">${values.map(v => `<option ${v === s.settings[name] ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
+  const txt = (name, label) => `<label>${label}<input data-set="${name}" value="${esc(s.settings[name])}"></label>`;
+  $("#choices").innerHTML = `<div class="grid2" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+    ${opt("IMAGE_PROVIDER", "Nguồn tạo ảnh", s.options.IMAGE_PROVIDER)}
+    ${opt("TTS_PROVIDER", "Giọng đọc mặc định", s.options.TTS_PROVIDER)}
+    ${txt("GEMINI_IMAGE_MODEL", "Model ảnh Gemini")}
+    ${txt("OPENAI_IMAGE_MODEL", "Model ảnh OpenAI")}
+    ${txt("CLAUDE_MODEL", "Model Claude")}
+    ${txt("ELEVENLABS_MODEL", "Model ElevenLabs")}</div>
+    <div class="row" style="margin-top:12px"><button class="primary" onclick="saveChoices()">Lưu lựa chọn</button>
+    <span class="muted small">Có hiệu lực ngay, không cần mở lại app.</span></div>`;
+}
+async function putSettings(body) {
+  try { await api("/api/settings", { method: "PUT", body }); await loadOverview(); return true; }
+  catch (e) { toast(e.message); return false; }
+}
+async function saveKey(key) {
+  const v = $(`[data-key="${key}"] .k-in`).value.trim();
+  if (!v) return toast("Chưa dán key");
+  if (await putSettings({ [key]: v })) { await renderSettings(); testKey(key); }
+}
+async function removeKey(key) {
+  if (!confirm("Xoá key này khỏi máy?")) return;
+  if (await putSettings({ [key]: null })) renderSettings();
+}
+async function testKey(key) {
+  const out = $(`[data-key="${key}"] .k-out`);
+  out.innerHTML = `<span class="muted">Đang kiểm tra…</span>`;
+  const r = await api(`/api/settings/test/${key}`, { method: "POST" });
+  out.innerHTML = `<span style="color:${r.ok ? "var(--green)" : "#f0a593"}">${r.ok ? "✓" : "✗"} ${esc(r.message)}</span>`;
+}
+async function saveChoices() {
+  const body = {};
+  $$("[data-set]").forEach(i => body[i.dataset.set] = i.value.trim());
+  if (await putSettings(body)) { toast("Đã lưu"); renderSettings(); }
+}
+
 // -------------------------------------------------------------------- guide
 function renderGuide() {
   $("#guide").innerHTML = `
@@ -417,5 +498,5 @@ function renderGuide() {
 }
 
 // --------------------------------------------------------------------- boot
-loadOverview().then(() => show((location.hash || "#overview").slice(1).replace("episode", "overview")));
+loadOverview().then(() => show((location.hash || "#overview").slice(1)));
 pollJobs();

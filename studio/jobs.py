@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import queue
+import subprocess
+import sys
 import threading
 import time
 import traceback
 import uuid
 
+from .awake import keep_awake
 from .config import ROOT
 
 LOG_DIR = ROOT / "logs"
@@ -36,7 +39,8 @@ def _worker():
             logf.write(f"[{job['name']}] {line}\n"); logf.flush()
 
         try:
-            fn(*args, log=log, **kwargs)
+            with keep_awake():
+                fn(*args, log=log, **kwargs)
             job["status"] = "done"
         except Exception as e:
             log(f"ERROR: {e}")
@@ -44,6 +48,17 @@ def _worker():
             job["status"] = "error"
         finally:
             logf.close()
+            notify(job["name"], "Xong ✓" if job["status"] == "done" else "Lỗi – mở Ink Mountain để xem")
+
+
+def notify(title: str, text: str) -> None:
+    """macOS notification centre banner (no-op elsewhere)."""
+    if sys.platform != "darwin":
+        return
+    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    subprocess.run(["osascript", "-e",
+                    f'display notification "{esc(text)}" with title "Ink Mountain Studio" subtitle "{esc(title)}"'],
+                   capture_output=True)
 
 
 threading.Thread(target=_worker, daemon=True).start()
